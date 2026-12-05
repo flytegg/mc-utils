@@ -57,6 +57,9 @@
     };
 
     function formatMOTD(text) {
+        // The MOTD is set by whoever runs the server and is rendered as HTML below, so escape it first
+        text = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
         // Color codes
         text = text.replace(/§0/g, '<span style="color: #000000">'); // Black
         text = text.replace(/§1/g, '<span style="color: #0000AA">'); // Dark Blue

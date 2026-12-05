@@ -25,7 +25,8 @@
     onMount(() => {
         const urlParams = new URLSearchParams(window.location.search);
         const ramParam = urlParams.get('ram');
-        if (ramParam) {
+        // The value ends up in the generated script, so only accept a plain amount such as "8GB"
+        if (ramParam && /^\d{1,3}(\.\d)?GB$/.test(ramParam)) {
             ram = ramParam;
             calculateResult();
         }
